@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+  width: 100vw;
+}
+
+.app.dark {
+  background: linear-gradient(135deg, #121212, #1f1f1f);
+}
+
+.stopwatch {
+  background: linear-gradient(135deg, #4966e7, #561497);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 320px;
+  position: relative;
+}
+
+.app.dark .stopwatch {
+  background: #222;
+  color: white;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.dark-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.circle {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 20px auto;
+}
+
+svg {
+  width: 200px;
+  height: 200px;
+  transform: rotate(-90deg);
+}
+
+svg circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+svg circle:first-child {
+  stroke: #ddd;
+}
+
+svg circle:last-child {
+  stroke: #4caf50;
+  stroke-dasharray: 565;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.app.dark svg circle:first-child {
+  stroke: #444;
+}
+
+.time {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.start {
+  background: #4caf50;
+  color: white;
+}
+
+.reset {
+  background: #f44336;
+  color: white;
+}
+
+@media (max-width: 400px) {
+  .stopwatch {
+    width: 90%;
+  }
+}
